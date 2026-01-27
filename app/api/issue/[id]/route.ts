@@ -1,14 +1,14 @@
-import { NextResponse } from 'next/server'
+import { NextResponse, NextRequest } from 'next/server'
 import { db } from '@/db'
 import { issues } from '@/db/schema'
 import { eq } from 'drizzle-orm'
 
 export async function GET(
-  request: Request,
-  { params }: { params: { id: any } }
+  req: NextRequest,
+  { params }: { params: Promise<{ id: string }> },
 ) {
   try {
-    const id = params.id
+    const {id} = params
 
     const issue = await db.query.issues.findFirst({
       where: eq(issues.id, id),
@@ -23,7 +23,7 @@ export async function GET(
     console.error('Error fetching issue:', error)
     return NextResponse.json(
       { error: 'Failed to fetch issue' },
-      { status: 500 }
+      { status: 500 },
     )
   }
 }
