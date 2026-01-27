@@ -1,5 +1,7 @@
 import { getIssue } from '@/lib/dal'
 import { formatRelativeTime } from '@/lib/utils'
+
+export const dynamic = 'force-dynamic'
 import { Priority, Status } from '@/lib/types'
 import Link from 'next/link'
 import { notFound } from 'next/navigation'

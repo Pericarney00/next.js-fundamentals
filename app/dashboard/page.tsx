@@ -1,5 +1,7 @@
 import { getCurrentUser, getIssues } from '@/lib/dal'
 import Link from 'next/link'
+
+export const dynamic = 'force-dynamic'
 import Button from '../components/ui/Button'
 import { PlusIcon } from 'lucide-react'
 import Badge from '../components/ui/Badge'

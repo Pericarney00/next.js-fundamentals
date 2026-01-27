@@ -1,5 +1,7 @@
 import { getIssue } from '@/lib/dal'
 import IssueForm from '@/app/components/IssueForm'
+
+export const dynamic = 'force-dynamic'
 import { ArrowLeftIcon } from 'lucide-react'
 import Link from 'next/link'
 import { notFound } from 'next/navigation'
