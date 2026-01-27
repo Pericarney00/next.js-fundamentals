@@ -32,5 +32,9 @@ export function slugify(text: string) {
 }
 
 export function mockDelay(ms: number) {
+  // Skip delay during build to prevent HANGING_PROMISE_REJECTION errors
+  if (process.env.NEXT_PHASE === 'phase-production-build') {
+    return Promise.resolve()
+  }
   return new Promise((resolve) => setTimeout(resolve, ms))
 }
