@@ -1,7 +1,6 @@
 import { getCurrentUser, getIssues } from '@/lib/dal'
 import Link from 'next/link'
-
-export const dynamic = 'force-dynamic'
+import { connection } from 'next/server'
 import Button from '../components/ui/Button'
 import { PlusIcon } from 'lucide-react'
 import Badge from '../components/ui/Badge'
@@ -10,6 +9,7 @@ import { Priority, Status } from '@/lib/types'
 import { ISSUE_STATUS, ISSUE_PRIORITY } from '@/db/schema'
 
 export default async function DashboardPage() {
+  await connection()
   await getCurrentUser()
   const issues = await getIssues()
 

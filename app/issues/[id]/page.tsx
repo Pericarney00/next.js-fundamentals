@@ -1,7 +1,6 @@
 import { getIssue } from '@/lib/dal'
 import { formatRelativeTime } from '@/lib/utils'
-
-export const dynamic = 'force-dynamic'
+import { connection } from 'next/server'
 import { Priority, Status } from '@/lib/types'
 import Link from 'next/link'
 import { notFound } from 'next/navigation'
@@ -15,6 +14,7 @@ export default async function IssuePage({
 }: {
   params: Promise<{ id: string }>
 }) {
+  await connection()
   const { id } = await params
   const issue = await getIssue(parseInt(id))
 
