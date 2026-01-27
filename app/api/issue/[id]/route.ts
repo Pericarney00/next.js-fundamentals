@@ -1,14 +1,14 @@
-import { NextResponse, NextRequest } from 'next/server'
+import { NextResponse } from 'next/server'
 import { db } from '@/db'
 import { issues } from '@/db/schema'
 import { eq } from 'drizzle-orm'
 
 export async function GET(
-  req: NextRequest,
-  { params }: { params: Promise<{ id: string }> },
+  request: Request,
+  { params }: { params: { id: any } },
 ) {
   try {
-    const {id} = params
+    const id = params.id
 
     const issue = await db.query.issues.findFirst({
       where: eq(issues.id, id),
